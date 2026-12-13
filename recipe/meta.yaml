@@ -1,14 +1,13 @@
 {% set name = "country_converter" %}
-{% set version = "1.3.2" %}
-{% set python_min = "3.9" %}
+{% set version = "1.4" %}
 
 package:
   name: {{ name|lower }}
-  version: {{ version }}
+  version: "{{ version }}"
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/country_converter-{{ version }}.tar.gz
-  sha256: 60606938da156b0c611fcb5e33ee60f5a1d582e98a9e7911c7f0084feb7659f6
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/country_converter-{{ version }}.tar.gz
+  sha256: ae1fd652a8f36af7ef2fd790c8071707885d9351147156a4d15fc65e493bae83
 
 build:
   number: 0
@@ -20,7 +19,7 @@ build:
 requirements:
   host:
     - pip
-    - setuptools
+    - setuptools >=77.0
     - python {{ python_min }}
   run:
     - pandas >=1.0.0
@@ -39,8 +38,10 @@ test:
 about:
   home: https://github.com/IndEcol/country_converter
   summary: The country converter (coco) - a Python package for converting country names between different classifications schemes.
-  license: GPL-3.0-or-later
-  license_file: LICENSE
+  license: GPL-3.0-only
+  license_file:
+    - LICENSE
+    - licenses/factiva-analytics-python-MIT.txt
   description: |
     The country converter (coco) is a Python package to convert and match 
     country names between different classifications and between different 
